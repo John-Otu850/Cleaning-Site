@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services | SparkleGH - Professional Cleaning in Accra & Kumasi</title>
+  
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --whatsapp: #25D366;
+      --bg: #ffffff;
+      --light-bg: #f0f9ff;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; 
+    }
+    
+    body { 
+      background: var(--bg); 
+      color: var(--text); 
+      line-height: 1.6; 
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      padding: 1.2rem 5%; 
+      background: var(--bg); 
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08); 
+      position: sticky; 
+      top: 0; 
+      z-index: 1000; 
+    }
+    
+    .logo { 
+      font-weight: 700; 
+      font-size: 1.6rem; 
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+    
+    .nav-links { 
+      display: flex; 
+      gap: 2rem; 
+      list-style: none; 
+    }
+    
+    .nav-links a { 
+      text-decoration: none; 
+      color: var(--text); 
+      font-weight: 600; 
+      transition: all 0.3s;
+      position: relative;
+    }
+    
+    .nav-links a:hover, 
+    .nav-links a.active { 
+      color: var(--primary); 
+    }
+    
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.3s;
+    }
+    
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+    
+    .menu-toggle { 
+      display: none; 
+      background: none; 
+      border: none; 
+      font-size: 1.8rem; 
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    /* Page Hero */
+    .page-hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 5rem 5% 4rem;
+      text-align: center;
+    }
+    
+    .page-hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    
+    .page-hero p {
+      font-size: 1.2rem;
+      opacity: 0.95;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Service Sections */
+    .service-section {
+      padding: 5rem 5%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .service-section:nth-child(even) {
+      background: var(--light-bg);
+    }
+    
+    .service-section:nth-child(even) .service-content {
+      order: 2;
+    }
+    
+    .service-section:nth-child(even) .service-image {
+      order: 1;
+    }
+    
+    .service-image {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      height: 400px;
+    }
+    
+    .service-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    
+    .service-image:hover img {
+      transform: scale(1.05);
+    }
+    
+    .service-content h2 {
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+    }
+    
+    .service-content .service-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    
+    .service-content .description {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+    
+    .service-details {
+      margin-bottom: 2rem;
+    }
+    
+    .service-details h3 {
+      font-size: 1.3rem;
+      color: var(--text);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    
+    .service-details ul {
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+    
+    .service-details ul li {
+      padding: 0.5rem 0;
+      padding-left: 2rem;
+      position: relative;
+      color: var(--text);
+    }
+    
+    .service-details ul li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--whatsapp);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    
+    .time-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--light-bg);
+      padding: 0.6rem 1.2rem;
+      border-radius: 25px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+    
+    .time-badge::before {
+      content: '⏱️';
+    }
+    
+    .btn-quote {
+      display: inline-block;
+      padding: 1rem 2rem;
+      background: var(--whatsapp);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 700;
+      transition: all 0.3s;
+      box-shadow: 0 4px 12px rgba(37,211,102,0.3);
+    }
+    
+    .btn-quote:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(37,211,102,0.4);
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 5rem 5%;
+      text-align: center;
+    }
+    
+    .cta-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    
+    .cta-section p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+    }
+    
+    .cta-buttons {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .btn-whatsapp-large {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1.2rem 2.5rem;
+      background: white;
+      color: var(--whatsapp);
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: all 0.3s;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+    
+    .btn-whatsapp-large:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    /* Footer */
+    footer { 
+      text-align: center; 
+      padding: 2.5rem; 
+      background: var(--text); 
+      color: white; 
+    }
+
+    /* Animations */
+    .fade-in { 
+      opacity: 0; 
+      transform: translateY(40px); 
+      transition: all 1s ease-out; 
+    }
+    
+    .fade-in.visible { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .nav-links { 
+        position: fixed; 
+        top: 70px; 
+        right: -100%; 
+        background: white; 
+        flex-direction: column; 
+        padding: 3rem 2rem; 
+        width: 80%; 
+        height: calc(100vh - 70px); 
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1); 
+        transition: right 0.4s ease;
+        gap: 2rem;
+      }
+      
+      .nav-links.open { 
+        right: 0; 
+      }
+      
+      .menu-toggle { 
+        display: block; 
+      }
+      
+      .service-section {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 3rem 4%;
+      }
+      
+      .service-section:nth-child(even) .service-content {
+        order: 1;
+      }
+      
+      .service-section:nth-child(even) .service-image {
+        order: 2;
+      }
+      
+      .service-image {
+        height: 300px;
+      }
+      
+      .service-content h2 {
+        font-size: 1.8rem;
+      }
+      
+      .cta-section h2 {
+        font-size: 2rem;
+      }
+      
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .btn-whatsapp-large {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">✨ SparkleGH</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="menu-toggle" aria-label="Menu">☰</button>
+    </nav>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <h1>Our Cleaning Services</h1>
+    <p>Professional, reliable, and thorough cleaning solutions for homes and businesses across Accra & Kumasi</p>
+  </section>
+
+  <!-- Service 1: Home Cleaning -->
+  <section class="service-section fade-in">
+    <div class="service-image">
+      <img src="images/home cleaning.webp" alt="Home Cleaning Service">
+    </div>
+    <div class="service-content">
+      <div class="service-icon">🏠</div>
+      <h2>Home Cleaning</h2>
+      <p class="description">Transform your living space into a sparkling clean sanctuary. We treat your home with the care and respect it deserves.</p>
+      
+      <div class="service-details">
+        <h3>What's Included:</h3>
+        <ul>
+          <li>Dusting all surfaces, shelves, and furniture</li>
+          <li>Vacuuming and mopping all floors</li>
+          <li>Cleaning bathrooms (toilets, sinks, showers)</li>
+          <li>Kitchen cleaning (countertops, appliances, sink)</li>
+          <li>Bedroom tidying and bed making</li>
+          <li>Window cleaning (interior)</li>
+          <li>Trash removal and disposal</li>
+        </ul>
+        
+        <div class="time-badge">Typically 2-4 hours</div>
+        
+        <a href="https://wa.me/233559246542?text=Hi%20SparkleGH%2C%20I%27m%20interested%20in%20Home%20Cleaning%20services" class="btn-quote" target="_blank">Get a Free Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service 2: Office & Shop -->
+  <section class="service-section fade-in">
+    <div class="service-image">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=90" alt="Office Cleaning Service">
+    </div>
+    <div class="service-content">
+      <div class="service-icon">🏢</div>
+      <h2>Office & Shop Cleaning</h2>
+      <p class="description">A clean workspace boosts productivity and creates a professional impression. We keep your business spotless.</p>
+      
+      <div class="service-details">
+        <h3>What's Included:</h3>
+        <ul>
+          <li>Desk and workstation cleaning</li>
+          <li>Common areas and reception cleaning</li>
+          <li>Restroom sanitization</li>
+          <li>Floor vacuuming and mopping</li>
+          <li>Trash and recycling removal</li>
+          <li>Break room/kitchen cleaning</li>
+          <li>Disinfecting high-touch surfaces</li>
+          <li>Glass and window cleaning</li>
+        </ul>
+        
+        <div class="time-badge">Flexible scheduling</div>
+        
+        <a href="https://wa.me/233559246542?text=Hi%20SparkleGH%2C%20I%27m%20interested%20in%20Office%20Cleaning%20services" class="btn-quote" target="_blank">Get a Free Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service 3: Deep / Special Cleaning -->
+  <section class="service-section fade-in">
+    <div class="service-image">
+      <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&q=90" alt="Deep Cleaning Service">
+    </div>
+    <div class="service-content">
+      <div class="service-icon">✨</div>
+      <h2>Deep & Special Cleaning</h2>
+      <p class="description">For those times when you need more than a regular clean. Perfect for move-ins, move-outs, post-events, or seasonal deep cleans.</p>
+      
+      <div class="service-details">
+        <h3>What's Included:</h3>
+        <ul>
+          <li>Everything in regular cleaning PLUS:</li>
+          <li>Deep cleaning inside appliances</li>
+          <li>Inside cabinets and drawers</li>
+          <li>Baseboards and door frames</li>
+          <li>Light fixtures and ceiling fans</li>
+          <li>Behind and under furniture</li>
+          <li>Grout and tile scrubbing</li>
+          <li>Oven and refrigerator deep clean</li>
+          <li>Post-renovation cleanup</li>
+        </ul>
+        
+        <div class="time-badge">4-8 hours depending on size</div>
+        
+        <a href="https://wa.me/233559246542?text=Hi%20SparkleGH%2C%20I%27m%20interested%20in%20Deep%20Cleaning%20services" class="btn-quote" target="_blank">Get a Free Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service 4: Extra Helpers -->
+  <section class="service-section fade-in">
+    <div class="service-image">
+      <img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?w=800&q=90" alt="Additional Cleaning Services">
+    </div>
+    <div class="service-content">
+      <div class="service-icon">🧺</div>
+      <h2>Extra Helpers</h2>
+      <p class="description">Need something specific? We offer add-on services to complement your regular cleaning or as standalone tasks.</p>
+      
+      <div class="service-details">
+        <h3>Available Add-ons:</h3>
+        <ul>
+          <li>Laundry washing and folding</li>
+          <li>Ironing and pressing</li>
+          <li>Interior window cleaning</li>
+          <li>Inside fridge cleaning</li>
+          <li>Inside oven cleaning</li>
+          <li>Cabinet organization</li>
+          <li>Wardrobe cleaning</li>
+          <li>Balcony/patio cleaning</li>
+          <li>Carpet shampooing</li>
+          <li>Upholstery cleaning</li>
+        </ul>
+        
+        <div class="time-badge">Customized to your needs</div>
+        
+        <a href="https://wa.me/233559246542?text=Hi%20SparkleGH%2C%20I%27m%20interested%20in%20Extra%20Helper%20services" class="btn-quote" target="_blank">Get a Free Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <h2>Ready for a Cleaner Space?</h2>
+    <p>Let's discuss your cleaning needs and get you a personalized quote</p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/233559246542?text=Hi%20SparkleGH%2C%20I%27d%20like%20to%20discuss%20cleaning%20services" class="btn-whatsapp-large" target="_blank">
+        💬 Chat on WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© <span id="year"></span> SparkleGH. Serving Accra & Kumasi with pride.</p>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuBtn = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      menuBtn.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.textContent = '☰';
+      });
+    });
+
+    // Scroll Fade-In Animation
+    const observerOptions = {
+      threshold: 0.15,
+      rootMargin: "0px 0px -50px 0px"
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Dynamic Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

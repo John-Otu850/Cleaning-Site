@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SparkleGH | Professional Cleaning in Accra & Kumasi</title>
+  
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --whatsapp: #25D366;
+      --bg: #ffffff;
+      --light-bg: #f0f9ff;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; 
+    }
+    
+    body { 
+      background: var(--bg); 
+      color: var(--text); 
+      line-height: 1.6; 
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      padding: 1.2rem 5%; 
+      background: var(--bg); 
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08); 
+      position: sticky; 
+      top: 0; 
+      z-index: 1000; 
+    }
+    
+    .logo { 
+      font-weight: 700; 
+      font-size: 1.6rem; 
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+    
+    .nav-links { 
+      display: flex; 
+      gap: 2rem; 
+      list-style: none; 
+    }
+    
+    .nav-links a { 
+      text-decoration: none; 
+      color: var(--text); 
+      font-weight: 600; 
+      transition: all 0.3s;
+      position: relative;
+    }
+    
+    .nav-links a:hover, 
+    .nav-links a.active { 
+      color: var(--primary); 
+    }
+    
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.3s;
+    }
+    
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+    
+    .menu-toggle { 
+      display: none; 
+      background: none; 
+      border: none; 
+      font-size: 1.8rem; 
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    /* Hero Slider */
+    .hero-slider { 
+      position: relative; 
+      height: 85vh; 
+      overflow: hidden;
+      background: #0f172a;
+    }
+    
+    .slide { 
+      position: absolute; 
+      inset: 0; 
+      opacity: 0; 
+      transition: opacity 1.5s ease-in-out; 
+      visibility: hidden;
+    }
+    
+    .slide.active { 
+      opacity: 1; 
+      visibility: visible; 
+    }
+    
+    .slide img {
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+      display: block;
+      filter: brightness(0.7);
+    }
+    
+    .hero-content { 
+      position: absolute; 
+      top: 50%; 
+      left: 50%; 
+      transform: translate(-50%, -50%); 
+      text-align: center; 
+      color: white; 
+      padding: 3rem 2rem; 
+      max-width: 900px; 
+      z-index: 10;
+      background: rgba(0,0,0,0.3);
+      border-radius: 20px;
+      backdrop-filter: blur(5px);
+      width: 90%;
+      animation: fadeInUp 1s ease-out;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -40%);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+      }
+    }
+    
+    .hero-content h1 { 
+      font-size: clamp(2.2rem, 6vw, 4rem); 
+      margin-bottom: 1rem; 
+      text-shadow: 0 4px 8px rgba(0,0,0,0.5);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    
+    .hero-content p { 
+      font-size: clamp(1.1rem, 3vw, 1.5rem); 
+      margin-bottom: 2.5rem; 
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+      font-weight: 400;
+    }
+
+    /* Buttons */
+    .cta-wrapper { 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+      gap: 1.5rem; 
+    }
+    
+    .btn { 
+      padding: 1rem 2.5rem; 
+      border-radius: 50px; 
+      text-decoration: none; 
+      font-weight: 700; 
+      transition: all 0.3s; 
+      display: inline-block;
+      font-size: 1.1rem;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .btn-whatsapp { 
+      background: var(--whatsapp); 
+      color: white; 
+      box-shadow: 0 6px 20px rgba(37,211,102,0.4);
+      transform: scale(1.05);
+    }
+    
+    .btn-whatsapp:hover { 
+      transform: translateY(-3px) scale(1.08); 
+      box-shadow: 0 8px 25px rgba(37,211,102,0.5);
+    }
+    
+    .secondary-contacts { 
+      display: flex; 
+      gap: 2rem; 
+      flex-wrap: wrap; 
+      justify-content: center; 
+    }
+    
+    .secondary-contacts a { 
+      color: rgba(255,255,255,0.95); 
+      text-decoration: none; 
+      font-size: 1rem; 
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border: 2px solid rgba(255,255,255,0.5);
+      border-radius: 25px;
+      transition: all 0.3s; 
+    }
+    
+    .secondary-contacts a:hover { 
+      color: white; 
+      border-color: white;
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* Section with Image Slider Background */
+    .section-slider-bg {
+      position: relative;
+      padding: 6rem 5%;
+      text-align: center;
+      overflow: hidden;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .section-slider-bg .bg-slider {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    
+    .section-slider-bg .bg-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      visibility: hidden;
+    }
+    
+    .section-slider-bg .bg-slide.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .section-slider-bg .bg-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.65);
+    }
+    
+    .section-slider-bg .section-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Section with Video Background */
+    .section-video-bg {
+      position: relative;
+      padding: 6rem 5%;
+      text-align: center;
+      overflow: hidden;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .section-video-bg video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      z-index: 0;
+      filter: brightness(0.5);
+    }
+    
+    .section-video-bg .video-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 1;
+    }
+    
+    .section-video-bg .section-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      color: white;
+    }
+    
+    .section-video-bg h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: white !important;
+      font-weight: 700;
+    }
+    
+    .section-video-bg .subtitle {
+      color: rgba(255,255,255,0.95) !important;
+      font-size: 1.2rem;
+      margin-bottom: 3rem;
+    }
+    
+    /* FIX: Feature boxes in video section */
+    .section-video-bg .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .section-video-bg .feature {
+      background: white;
+      color: var(--text) !important;
+      padding: 1.5rem 2rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      font-weight: 600;
+      font-size: 1.05rem;
+      min-width: 250px;
+    }
+
+    /* Regular Section */
+    .section { 
+      padding: 5rem 5%; 
+      background: var(--light-bg); 
+      text-align: center; 
+    }
+    
+    .section h2 { 
+      font-size: 2.5rem; 
+      margin-bottom: 1rem; 
+      color: var(--primary);
+      font-weight: 700;
+    }
+    
+    .subtitle { 
+      color: var(--text-light); 
+      margin-bottom: 3rem; 
+      font-size: 1.2rem;
+    }
+    
+    .service-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+      gap: 2rem; 
+      max-width: 1100px; 
+      margin: 0 auto; 
+    }
+    
+    .card { 
+      background: white; 
+      padding: 2.5rem 2rem; 
+      border-radius: 16px; 
+      box-shadow: var(--shadow); 
+      font-weight: 600; 
+      font-size: 1.2rem; 
+      transition: all 0.3s;
+      border: 2px solid transparent;
+      color: var(--text);
+    }
+    
+    .card:hover { 
+      transform: translateY(-8px); 
+      border-color: var(--primary);
+      box-shadow: 0 15px 35px rgba(37,99,235,0.15);
+    }
+    
+    .features { 
+      display: flex; 
+      flex-wrap: wrap; 
+      justify-content: center; 
+      gap: 2rem; 
+      margin-top: 2rem; 
+    }
+    
+    .feature { 
+      background: white; 
+      padding: 1.5rem 2rem; 
+      border-radius: 12px; 
+      box-shadow: var(--shadow); 
+      font-weight: 600;
+      font-size: 1.05rem;
+      min-width: 250px;
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer { 
+      text-align: center; 
+      padding: 2.5rem; 
+      background: var(--text); 
+      color: white; 
+      margin-top: 3rem; 
+    }
+
+    /* Animations */
+    .fade-in { 
+      opacity: 0; 
+      transform: translateY(40px); 
+      transition: all 1s ease-out; 
+    }
+    
+    .fade-in.visible { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+
+    /* Slider Dots */
+    .slider-dots {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      z-index: 20;
+    }
+    
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+    
+    .dot.active {
+      background: white;
+      transform: scale(1.3);
+      border-color: var(--primary);
+    }
+    
+    .dot:hover {
+      background: rgba(255,255,255,0.8);
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .nav-links { 
+        position: fixed; 
+        top: 70px; 
+        right: -100%; 
+        background: white; 
+        flex-direction: column; 
+        padding: 3rem 2rem; 
+        width: 80%; 
+        height: calc(100vh - 70px); 
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1); 
+        transition: right 0.4s ease;
+        gap: 2rem;
+      }
+      
+      .nav-links.open { 
+        right: 0; 
+      }
+      
+      .menu-toggle { 
+        display: block; 
+      }
+      
+      .hero-slider { 
+        height: 75vh; 
+      }
+      
+      .hero-content { 
+        padding: 2rem 1.5rem;
+        width: 95%;
+      }
+      
+      .secondary-contacts {
+        gap: 1rem;
+      }
+      
+      .secondary-contacts a {
+        font-size: 0.9rem;
+        padding: 0.4rem 0.8rem;
+      }
+      
+      .section,
+      .section-slider-bg,
+      .section-video-bg {
+        padding: 4rem 4%;
+      }
+      
+      .section h2,
+      .section-slider-bg h2,
+      .section-video-bg h2 {
+        font-size: 2rem;
+      }
+      
+      .service-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      
+      .section-slider-bg,
+      .section-video-bg {
+        min-height: 500px;
+      }
+      
+      .section-video-bg .feature {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">✨ SparkleGH</div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="menu-toggle" aria-label="Menu">☰</button>
+    </nav>
+  </header>
+
+    <section class="hero-slider">
+    <!-- Background Slides Only -->
+    <div class="slide active">
+      <img src="images/kitchen clean.avif" alt="Professional cleaning service" loading="eager">
+    </div>
+    
+    <div class="slide">
+      <img src="images/wipe.jpg" alt="Clean modern living room" loading="lazy">
+    </div>
+    
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?w=1920&q=90" alt="Professional cleaning supplies" loading="lazy">
+    </div>
+    
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?w=1920&q=90" alt="Fresh cleaned interior" loading="lazy">
+    </div>
+
+    <!-- Hero Content - FIXED: Now outside slides so it stays visible -->
+    <div class="hero-content">
+      <h1>SparkleGH: Your Home, Perfectly Clean</h1>
+      <p>Trusted cleaning services across Accra & Kumasi</p>
+      <div class="cta-wrapper">
+        <a href="https://wa.me/233559246542?text=Hi%20SparkleGH%2C%20I%27d%20like%20to%20book%20a%20cleaning%20service" class="btn btn-whatsapp" target="_blank">💬 WhatsApp Us Now</a>
+        <div class="secondary-contacts">
+          <a href="tel:+233559246542">📞 Call</a>
+          <a href="sms:+233559246542?body=Hi%20SparkleGH%2C%20I%27d%20like%20to%20book%20a%20cleaning%20service">✉️ SMS</a>
+          <a href="mailto:your@email.com?subject=Cleaning%20Service%20Inquiry&body=Hi%20SparkleGH%2C%20I%27d%20like%20to%20book%20a%20cleaning%20service">📧 Email</a>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Slider Navigation Dots -->
+    <div class="slider-dots">
+      <span class="dot active" data-slide="0"></span>
+      <span class="dot" data-slide="1"></span>
+      <span class="dot" data-slide="2"></span>
+      <span class="dot" data-slide="3"></span>
+    </div>
+  </section><br><br>
+
+  <!-- Section 1: What We Clean - with Image Slider Background -->
+  <section class="section-slider-bg fade-in">
+    <div class="bg-slider">
+      <div class="bg-slide active">
+        <img src="images/home.jpg" alt="Clean home" loading="lazy">
+      </div>
+      <div class="bg-slide">
+        <img src="images/office.jpg" alt="Clean office" loading="lazy">
+      </div>
+      <div class="bg-slide">
+        <img src="images/factory.webp" alt="Clean kitchen" loading="lazy">
+      </div>
+      <div class="bg-slide">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=90" alt="Clean bedroom" loading="lazy">
+      </div>
+    </div>
+    
+    <div class="section-content">
+      <h2 style="color: white; margin-bottom: 1rem; font-size: 2.5rem; font-weight: 700;">What We Clean</h2>
+      <p class="subtitle" style="color: rgba(255,255,255,0.95); margin-bottom: 3rem;">Professional cleaning for every space</p>
+      <div class="service-grid">
+        <div class="card">🏠 Home Cleaning</div>
+        <div class="card">🏢 Office & Shop</div>
+        <div class="card">✨ Deep / Special</div>
+        <div class="card">🧺 Extra Helpers</div>
+      </div>
+    </div>
+  </section><br><br>
+
+  <!-- Section 2: Why Choose SparkleGH - with Video Background -->
+  <section class="section-video-bg fade-in">
+    <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1920&q=90">
+      <source src="https://player.vimeo.com/external/371836690.sd.mp4?s=d010a6b0e5e1c5b5e5e5e5e5e5e5e5e5e5e5e5e5&profile_id=164&oauth2_token_id=57447761" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div class="video-overlay"></div>
+    
+    <div class="section-content">
+      <h2>Why Choose SparkleGH?</h2>
+      <p class="subtitle">Reliable • Thorough • Local (Accra & Kumasi)</p>
+      <div class="features">
+        <div class="feature">✅ Eco-friendly products</div>
+        <div class="feature">✅ Flexible scheduling</div>
+        <div class="feature">✅ 100% satisfaction guarantee</div>
+        <div class="feature">✅ Trusted & insured</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© <span id="year"></span> SparkleGH. Serving Accra & Kumasi with pride.</p>
+  </footer>
+
+  <script>
+    // Hero Slider with Dots
+    const slides = document.querySelectorAll('.hero-slider .slide');
+    const dots = document.querySelectorAll('.dot');
+    let currentSlide = 0;
+    const slideInterval = 6000;
+
+    function showSlide(n) {
+      slides[currentSlide].classList.remove('active');
+      dots[currentSlide].classList.remove('active');
+      currentSlide = (n + slides.length) % slides.length;
+      slides[currentSlide].classList.add('active');
+      dots[currentSlide].classList.add('active');
+    }
+
+    function nextSlide() {
+      showSlide(currentSlide + 1);
+    }
+
+    let slideTimer = setInterval(nextSlide, slideInterval);
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        clearInterval(slideTimer);
+        showSlide(index);
+        slideTimer = setInterval(nextSlide, slideInterval);
+      });
+    });
+
+    // Background Slider for "What We Clean" Section
+    const bgSlides = document.querySelectorAll('.bg-slide');
+    let currentBgSlide = 0;
+    const bgSlideInterval = 3000;
+
+    function showBgSlide(n) {
+      bgSlides[currentBgSlide].classList.remove('active');
+      currentBgSlide = (n + bgSlides.length) % bgSlides.length;
+      bgSlides[currentBgSlide].classList.add('active');
+    }
+
+    function nextBgSlide() {
+      showBgSlide(currentBgSlide + 1);
+    }
+
+    setInterval(nextBgSlide, bgSlideInterval);
+
+    // Scroll Fade-In Animation
+    const observerOptions = {
+      threshold: 0.15,
+      rootMargin: "0px 0px -50px 0px"
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Mobile Menu Toggle
+    const menuBtn = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      menuBtn.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.textContent = '☰';
+      });
+    });
+
+    // Dynamic Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Pause hero slider when tab is not visible
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        clearInterval(slideTimer);
+      } else {
+        slideTimer = setInterval(nextSlide, slideInterval);
+      }
+    });
+  </script>
+</body>
+</html>
